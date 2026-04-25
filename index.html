@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMM-инструкция — Automyčka Karlín</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4F1EA;
+    --bg-elev: #FFFFFF;
+    --bg-soft: #EFEBE0;
+    --ink: #15171C;
+    --ink-muted: #5C616B;
+    --ink-soft: #8B8F98;
+    --line: rgba(21,23,28,0.09);
+    --line-strong: rgba(21,23,28,0.18);
+    --brand: #1A2240;
+    --accent: #FFD23F;
+    --accent-deep: #E5B400;
+    --blue: #2D5BFF;
+    --green: #1F9D55;
+    --red: #D6432C;
+    --pink: #F2D7E4;
+    --pink-deep: #B43E72;
+    --teal: #CCE5DE;
+    --teal-deep: #0F6E56;
+    --purple: #DCD6F5;
+    --purple-deep: #4B3DAB;
+    --amber-soft: #FBE9C2;
+    --amber-deep: #8C5A00;
+    --shadow-sm: 0 1px 2px rgba(21,23,28,0.04);
+    --shadow-md: 0 4px 14px rgba(21,23,28,0.06);
+    --r-sm: 10px;
+    --r-md: 16px;
+    --r-lg: 22px;
+    --r-pill: 999px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body {
+    margin: 0;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Bricolage Grotesque', serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  a { color: inherit; }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ===== NAV ===== */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(244, 241, 234, 0.85);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 24px;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Bricolage Grotesque', serif;
+    font-weight: 700;
+    font-size: 17px;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+  }
+  .logo-mark {
+    width: 30px; height: 30px;
+    background: var(--brand);
+    color: var(--accent);
+    border-radius: 9px;
+    display: grid; place-items: center;
+    font-family: 'Bricolage Grotesque', serif;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .nav-pills {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    flex: 1;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    margin-left: 8px;
+  }
+  .nav-pills::-webkit-scrollbar { display: none; }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: var(--r-pill);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    text-decoration: none;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    transition: all .15s ease;
+  }
+  .pill:hover {
+    background: var(--bg-elev);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .pill .dot { font-size: 14px; line-height: 1; }
+
+  /* ===== HERO ===== */
+  .hero {
+    padding: 64px 0 32px;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+    margin-bottom: 18px;
+  }
+  .hero-eyebrow::before {
+    content: "";
+    width: 24px; height: 1.5px;
+    background: var(--ink-muted);
+  }
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 64px);
+    margin-bottom: 18px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: var(--accent);
+    padding: 0 12px;
+    border-radius: 8px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .hero p.lead {
+    font-size: 18px;
+    color: var(--ink-muted);
+    max-width: 640px;
+    margin: 0 0 28px;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .meta-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: var(--r-pill);
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .meta-tag b { color: var(--ink); font-weight: 500; }
+
+  /* ===== SECTIONS ===== */
+  .section {
+    padding-top: 56px;
+    scroll-margin-top: 90px;
+  }
+  .card {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: 36px 36px 32px;
+    box-shadow: var(--shadow-sm);
+  }
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding-bottom: 24px;
+    border-bottom: 1px dashed var(--line);
+    margin-bottom: 28px;
+  }
+  .icon-badge {
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    display: grid; place-items: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  .icon-badge.b-yellow { background: var(--accent); }
+  .icon-badge.b-pink { background: var(--pink); }
+  .icon-badge.b-dark { background: var(--ink); color: var(--accent); }
+  .icon-badge.b-blue { background: #DCE6FF; }
+  .icon-badge.b-multi { background: linear-gradient(135deg, #4285F4 0%, #34A853 33%, #FBBC04 66%, #EA4335 100%); color: #fff; }
+  .icon-badge.b-purple { background: var(--purple); }
+  .icon-badge.b-teal { background: var(--teal); }
+  .icon-badge.b-amber { background: var(--amber-soft); }
+  .icon-badge.b-cream { background: var(--bg-soft); }
+  .icon-badge.b-green { background: #D6EFDD; }
+
+  .card-head h2 {
+    font-size: clamp(26px, 3.5vw, 34px);
+    margin-bottom: 6px;
+  }
+  .card-head .tagline {
+    color: var(--ink-muted);
+    font-size: 15px;
+  }
+  .card-status {
+    margin-left: auto;
+    padding: 5px 12px;
+    border-radius: var(--r-pill);
+    font-size: 12px;
+    font-weight: 500;
+    background: var(--bg-soft);
+    color: var(--ink-muted);
+    white-space: nowrap;
+    align-self: center;
+  }
+  .card-status.live { background: #E1F4E7; color: var(--green); }
+  .card-status.test { background: #FFF1D6; color: var(--amber-deep); }
+  .card-status.scaffold { background: #F4E4DD; color: var(--red); }
+
+  .block {
+    margin-bottom: 24px;
+  }
+  .block:last-child { margin-bottom: 0; }
+  .block-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+  }
+  .block-label::before {
+    content: "";
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+  .block p { margin: 0 0 8px; }
+  .block ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .block ul li {
+    position: relative;
+    padding: 8px 0 8px 24px;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+  }
+  .block ul li:last-child { border-bottom: 0; }
+  .block ul li::before {
+    content: "";
+    position: absolute;
+    left: 4px; top: 17px;
+    width: 8px; height: 2px;
+    background: var(--ink);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .mini-card {
+    background: var(--bg-soft);
+    border-radius: var(--r-md);
+    padding: 16px 18px;
+  }
+  .mini-card .k {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+  .mini-card .v {
+    font-size: 15px;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  .mini-card .v b { color: var(--ink); font-weight: 600; }
+
+  /* tags / chips */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r-pill);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .chip.warn { background: #FFF6DD; border-color: #F4DD8E; color: var(--amber-deep); }
+  .chip.ok { background: #E1F4E7; border-color: #B7DEC0; color: var(--green); }
+
+  /* link buttons */
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: var(--r-pill);
+    font-weight: 500;
+    font-size: 14px;
+    text-decoration: none;
+    border: 1px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    transition: all .15s ease;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+  .btn.primary { background: var(--ink); color: var(--bg); }
+  .btn.primary:hover { background: var(--brand); }
+  .btn.accent { background: var(--accent); border-color: var(--accent-deep); color: var(--ink); }
+  .btn.accent:hover { background: var(--accent-deep); }
+  .btn.ghost { border: 1px dashed var(--line-strong); }
+  .btn .arrow {
+    width: 14px; height: 14px;
+    flex-shrink: 0;
+  }
+
+  /* ===== CHECKLIST ===== */
+  .checklist {
+    background: var(--bg-soft);
+    border-radius: var(--r-md);
+    padding: 18px 20px 16px;
+    margin-top: 8px;
+  }
+  .checklist-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .checklist-head .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .checklist-head .progress {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .checklist-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 6px;
+    border-radius: 8px;
+    transition: background .12s ease;
+    border-bottom: 1px solid transparent;
+  }
+  .check-item:hover { background: #fff; }
+  .check-item input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px; height: 18px;
+    border: 1.5px solid var(--ink-soft);
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 2px 0 0;
+    flex-shrink: 0;
+    background: #fff;
+    position: relative;
+    transition: all .12s ease;
+  }
+  .check-item input[type="checkbox"]:checked {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+  .check-item input[type="checkbox"]:checked::after {
+    content: "";
+    position: absolute;
+    top: 2px; left: 5px;
+    width: 4px; height: 9px;
+    border: solid var(--accent);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .check-item .text {
+    flex: 1;
+    font-size: 14.5px;
+    line-height: 1.5;
+    cursor: text;
+    word-break: break-word;
+  }
+  .check-item.done .text {
+    text-decoration: line-through;
+    color: var(--ink-soft);
+  }
+  .check-item .text-input {
+    flex: 1;
+    font-size: 14.5px;
+    line-height: 1.5;
+    border: 1px solid var(--line-strong);
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-family: inherit;
+    background: #fff;
+    color: var(--ink);
+    width: 100%;
+    outline: none;
+  }
+  .check-item .text-input:focus { border-color: var(--ink); }
+  .item-actions {
+    display: flex;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity .12s ease;
+    flex-shrink: 0;
+  }
+  .check-item:hover .item-actions,
+  .check-item:focus-within .item-actions { opacity: 1; }
+  .icon-btn {
+    width: 26px; height: 26px;
+    display: grid; place-items: center;
+    border-radius: 6px;
+    background: transparent;
+    border: 0;
+    color: var(--ink-muted);
+    cursor: pointer;
+    padding: 0;
+    transition: all .12s ease;
+  }
+  .icon-btn:hover { background: var(--ink); color: var(--accent); }
+  .icon-btn.danger:hover { background: var(--red); color: #fff; }
+  .icon-btn svg { width: 14px; height: 14px; }
+
+  .add-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+  }
+  .add-row input {
+    flex: 1;
+    border: 1px solid var(--line-strong);
+    background: #fff;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+  }
+  .add-row input:focus { border-color: var(--ink); }
+  .add-row button {
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--accent);
+    border-radius: 8px;
+    padding: 0 16px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .12s ease;
+  }
+  .add-row button:hover { background: var(--brand); }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    margin-top: 80px;
+    padding: 40px 0 60px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-muted);
+    font-size: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .footer .reset-btn {
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    color: var(--ink-muted);
+    border-radius: var(--r-pill);
+    padding: 8px 16px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all .12s ease;
+  }
+  .footer .reset-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 720px) {
+    .wrap { padding: 0 18px; }
+    .nav-inner { padding: 12px 18px; gap: 12px; }
+    .logo { font-size: 14px; }
+    .logo-mark { width: 28px; height: 28px; font-size: 14px; }
+    .pill { padding: 7px 12px; font-size: 12.5px; }
+    .hero { padding: 40px 0 24px; }
+    .card { padding: 24px 20px 22px; border-radius: var(--r-md); }
+    .card-head {
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .card-status { margin-left: 0; }
+    .icon-badge { width: 48px; height: 48px; font-size: 22px; border-radius: 13px; }
+    .section { padding-top: 36px; }
+    .check-item .item-actions { opacity: 1; }
+  }
+
+  /* selection */
+  ::selection { background: var(--accent); color: var(--ink); }
+</style>
+</head>
+<body>
+
+<!-- ============== NAV ============== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-mark">A</div>
+      <span>Automyčka Karlín · SMM</span>
+    </div>
+    <div class="nav-pills" aria-label="Навигация по разделам">
+      <a class="pill" href="#general"><span class="dot">⚡</span>Бренд</a>
+      <a class="pill" href="#instagram"><span class="dot">📷</span>Instagram</a>
+      <a class="pill" href="#tiktok"><span class="dot">🎵</span>TikTok</a>
+      <a class="pill" href="#threads"><span class="dot">@</span>Threads</a>
+      <a class="pill" href="#google"><span class="dot">📍</span>Google</a>
+      <a class="pill" href="#influencers"><span class="dot">🤝</span>Блогеры</a>
+      <a class="pill" href="#clients"><span class="dot">💬</span>Клиенты</a>
+      <a class="pill" href="#content"><span class="dot">🎬</span>Контент</a>
+      <a class="pill" href="#blog"><span class="dot">📝</span>Blog/SEO</a>
+      <a class="pill" href="#reporting"><span class="dot">📊</span>Отчёты</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============== HERO ============== -->
+<header class="hero wrap">
+  <div class="hero-eyebrow">Внутренняя инструкция · v1</div>
+  <h1>SMM-плейбук <em>Automyčka Karlín</em></h1>
+  <p class="lead">Тестируем, пробуем, не боимся ничего и не сидим в рамках — но каждый тест с целью и в бренд-айдентике. Ниже — что, где и как делаем по каналам.</p>
+  <div class="hero-meta">
+    <span class="meta-tag">📍 <b>Praha — Karlín</b></span>
+    <span class="meta-tag">🎯 Премиум, дружелюбно, чуть дерзко</span>
+    <span class="meta-tag">🏷️ Промокод: <b>weekend20</b> · −20% по выходным</span>
+    <span class="meta-tag">👤 Управляющий: <b>Александр</b> +420 770 630 757</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============== GENERAL RULES ============== -->
+<section class="section" id="general">
+  <article class="card">
+    <div class="card-head">
+      <div class="icon-badge b-yellow">⚡</div>
+      <div>
+        <h2>Бренд-голос и общие правила</h2>
+        <div class="tagline">Применяется ко всем каналам без исключений</div>
+      </div>
+      <span class="card-status live">Базовое</span>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Главный месседж</div>
+      <p>Тестируем, пробуем новое, не боимся ломать шаблоны — <b>но каждый тест должен иметь цель и оставаться в бренд-айдентике</b>. Если идея не вписывается в бренд — не публикуем.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Тон</div>
+      <div class="chips">
+        <span class="chip">😊 Дружелюбно</span>
+        <span class="chip">⚡ Живо</span>
+        <span class="chip">😏 Чуть дерзко</span>
+        <span class="chip">🎯 Профессионально</span>
+        <span class="chip">🚫 Без воды</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Что делать всегда</div>
+      <div class="grid-2">
+        <div class="mini-card">
+          <div class="k">Айдентика</div>
+          <div class="v">Перед публикацией — сверка с бренд-буком. Цвета, шрифты, лого, тон.</div>
+        </div>
+        <div class="mini-card">
+          <div class="k">Эскалация</div>
+          <div class="v">Жалобы, сложные вопросы, оперативные решения — сразу <b>Александр</b>, +420 770 630 757 (WhatsApp / Telegram).</div>
+        </div>
+        <div class="mini-card">
+          <div class="k">Промо weekend20</div>
+          <div class="v">−20% по промокоду <b>weekend20</b> в субботу–воскресенье. Регулярно напоминаем в сторис в пт/сб.</div>
+        </div>
+        <div class="mini-card">
+          <div class="k">Согласование новых лиц</div>
+          <div class="v">Новые блогеры/криэйторы — обязательно согласовываем перед контактом.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Идеи и предложения</div>
+      <p>Свои идеи и референсы — приветствуются. Лучше прийти с черновиком и обсудить, чем не предложить.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Чеклист — еженедельная самопроверка</div>
+      <div class="checklist" data-section="general"></div>
+    </div>
+  </article>
+</section>
+
+<!-- ============== INSTAGRAM ============== -->
+<section class="section" id="instagram">
+  <article class="card">
+    <div class="card-head">
+      <div class="icon-badge b-pink">📷</div>
+      <div>
+        <h2>Instagram</h2>
+        <div class="tagline">Главный канал. Контент-маркетинг, охваты, коммуникация с клиентами и блогерами.</div>
+      </div>
+      <span class="card-status live">Активный</span>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Цель</div>
+      <p>Стабильно кормить алгоритм, выращивать охват, держать комьюнити тёплым и быстро отвечать на запросы клиентов.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Частота и регулярность</div>
+      <div class="grid-2">
+        <div class="mini-card">
+          <div class="k">Reels / карусели</div>
+          <div class="v">Минимум <b>1 единица в 2 дня</b>. Без пропусков — алгоритм надо кормить.</div>
+        </div>
+        <div class="mini-card">
+          <div class="k">Сторис</div>
+          <div class="v">Минимум <b>раз в 2 дня</b>. Репосты, напоминания о weekend20, репосты сторис блогеров.</div>
+        </div>
+        <div class="mini-card">
+          <div class="k">Окно публикации</div>
+          <div class="v"><b>15:00–18:00</b> — пик активности аудитории. Ориентироваться на рекомендации Insta Insights.</div>
+        </div>
+        <div class="mini-card">
+          <div class="k">Рисайкл</div>
+          <div class="v">Одно видео можно перевыкладывать <b>пока набирает</b>. Текущий рекорд — 5 раз. Меняем подпись/обложку.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Reels — рабочий процесс</div>
+      <ul>
+        <li>Сначала публикуем в <b>триал-режиме</b>. Если за ~32 часа набирает <b>5 000+ просмотров</b> — переводим в основную ленту.</li>
+        <li>Параллельно с триалом часть видео ставим сразу в ленту в окне 15:00–18:00.</li>
+        <li>Чтобы не засорять основную сетку — некоторые видео скрываем с профиля, оставляем только во вкладке Reels.</li>
+        <li>Не зашедшее видео — рисайклим: новая подпись, новая обложка, новое аудио.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Сторис — формат и правила</div>
+      <ul>
+        <li>Репосты собственных Reels, репосты сторис блогеров и клиентов с тегом мойки.</li>
+        <li>Напоминание о выходных + промокоде <b>weekend20</b> (пт–вс).</li>
+        <li><b>Важно:</b> репосты не на весь экран. Размер репостнутого поста — около <b>90% экрана</b>. На фоне — текстура или растянутое лого. Никаких голых чёрных полей.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Карусели</div>
+      <ul>
+        <li>Информационные, в нашей стилистике (бренд-бук обязателен).</li>
+        <li>Информационная база — раздел <b>«Специальные акции»</b> на сайте.</li>
+        <li>В перспективе — раскрытие доп. услуг: полировка, керамика, химчистка, детейлинг.</li>
+        <li>ChatGPT / Claude — в помощь для черновиков текстов и структур.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Коммуникация с клиентами в DM</div>
+      <ul>
+        <li>Простые вопросы (часы работы, цена, как записаться) — отвечаем сами или даём <b>ссылку на резервации</b> с просьбой выбрать удобный слот.</li>
+        <li>Жалобы, нестандартные кейсы, сложные вопросы — передаём контакт <b>Александра</b> (управляющий).</li>
+        <li>Тон — дружелюбный, без шаблонов «Здравствуйте, уважаемый клиент».</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Ссылки и инструменты</div>
+      <div class="btn-row">
+        <a class="btn primary" href="https://drive.google.com/file/d/1Oh_C7136GKCXmGRHc9izk0-ozE96Fp-Z/view?usp=share_link" target="_blank" rel="noopener">📘 Бренд-бук</a>
+        <a class="btn" href="https://drive.google.com/drive/folders/1i3Z1yL6B6zCQb0znFvZGio6U18KYDu_Q?usp=sharing" target="_blank" rel="noopener">🎞️ Видео / Фото</a>
+        <a class="btn accent" href="https://n1220611.alteg.io/company/983520/personal/select-services?o=m-1" target="_blank" rel="noopener">📅 Резервации</a>
+        <a class="btn" href="https://wa.me/420770630757" target="_blank" rel="noopener">💬 WhatsApp Александру</a>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Чеклист — Instagram</div>
+      <div class="checklist" data-section="instagram"></div>
+    </div>
+  </article>
+</section>
+
+<!-- ============== TIKTOK ============== -->
+<section class="section" id="tiktok">
+  <article class="card">
+    <div class="card-head">
+      <div class="icon-badge b-dark">🎵</div>
+      <div>
+        <h2>TikTok</h2>
+        <div class="tagline">Важный канал коммуникации. Сейчас — режим тест-месяца на текущем контенте.</div>
+      </div>
+      <span class="card-status test">Тест 30 дней</span>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Цель</div>
+      <p>Понять рабочую механику площадки на нашем существующем контенте. По итогам месяца — решение по расширению (TikTok-нативные форматы, лица команды, UGC).</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Частота</div>
+      <div class="chips">
+        <span class="chip">📅 Раз в 2 дня</span>
+        <span class="chip">🔁 Адаптация Reels</span>
+        <span class="chip warn">⏳ 1 месяц теста</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">План на тест-период</div>
+      <ul>
+        <li>Публикация существующего контента (адаптация Reels под вертикаль TikTok).</li>
+        <li>Регулярность — раз в 2 дня, без пропусков.</li>
+        <li>Замер общей эффективности: просмотры, удержание, переходы в профиль, подписки.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">После теста — что пробовать</div>
+      <div class="grid-2">
+        <div class="mini-card">
+          <div class="k">TikTok First</div>
+          <div class="v">Контент сразу под TikTok, не адаптация Reels.</div>
+        </div>
+        <div class="mini-card">
+          <div class="k">Простая съёмка</div>
+          <div class="v">Меньше пост-продакшена, больше живости и сырого видео.</div>
+        </div>
+        <div class="mini-card">
+          <div class="k">Лайв и лица</div>
+          <div class="v">Подключаем лица команды — мойщики, управляющий, стабильные сотрудники.</div>
+        </div>
+        <div class="mini-card">
+          <div class="k">UGC с криэйторами</div>
+          <div class="v">Контент с приглашёнными авторами. Кандидатов согласуем до контакта.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Чеклист — TikTok</div>
+      <div class="checklist" data-section="tiktok"></div>
+    </div>
+  </article>
+</section>
+
+<!-- ============== THREADS ============== -->
+<section class="section" id="threads">
+  <article class="card">
+    <div class="card-head">
+      <div class="icon-badge b-cream">@</div>
+      <div>
+        <h2>Threads</h2>
+        <div class="tagline">Не основной, но имиджевый канал. Прикольно присутствовать и быть в инфоповестке.</div>
+      </div>
+      <span class="card-status live">Имиджевый</span>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Цель</div>
+      <p>Лёгкое присутствие в инфоповестке Праги. Бренд-голос — неформальный, чуть дерзкий, но не оскорбительный.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Два формата коммуникации</div>
+      <div class="grid-2">
+        <div class="mini-card">
+          <div class="k">1 · Свои тредсы</div>
+          <div class="v">Неформальные посты в стиле «сплетен с мойки» — смешные или спорные ситуации. Можно придумывать, можно собирать у <b>Александра</b>.</div>
+        </div>
+        <div class="mini-card">
+          <div class="k">2 · Комменты в трендах</div>
+          <div class="v">Острые и актуальные комменты под популярными тредсами. Реф: ČSOB / Air Bank про смену цвета — наш ответ «вернём цвет и блеск».</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Правила</div>
+      <ul>
+        <li>Комменты должны быть умные, в тему, не «ради комментов».</li>
+        <li>Не наезжаем на конкретных людей и не уходим в политику.</li>
+        <li>Стиль — мы немного троллим себя и индустрию, но всегда с уважением.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Чеклист — Threads</div>
+      <div class="checklist" data-section="threads"></div>
+    </div>
+  </article>
+</section>
+
+<!-- ============== GOOGLE ============== -->
+<section class="section" id="google">
+  <article class="card">
+    <div class="card-head">
+      <div class="icon-badge b-multi">G</div>
+      <div>
+        <h2>Google Business Profile</h2>
+        <div class="tagline">Репутация в локальном поиске и на Google Maps. Минимально, но регулярно.</div>
+      </div>
+      <span class="card-status live">Поддержка</span>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Цель</div>
+      <p>Поддерживать карточку актуальной, оперативно отвечать на отзывы и не давать клиентам приехать к закрытой мойке.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Основные задачи</div>
+      <ul>
+        <li>Отвечать на отзывы (положительные — короткое тёплое спасибо; негативные — спокойно, по делу, при необходимости передавать <b>Александру</b>).</li>
+        <li>Обновлять график работы — иногда мойка закрывается раньше или позже стандартного.</li>
+        <li>Следить, чтобы фото в карточке были актуальными и в нашем стиле.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Частота</div>
+      <div class="chips">
+        <span class="chip">🔔 Реактивно (отзывы — в течение 24 ч)</span>
+        <span class="chip">📅 Сверка часов — раз в неделю</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Чеклист — Google</div>
+      <div class="checklist" data-section="google"></div>
+    </div>
+  </article>
+</section>
+
+<!-- ============== INFLUENCERS ============== -->
+<section class="section" id="influencers">
+  <article class="card">
+    <div class="card-head">
+      <div class="icon-badge b-purple">🤝</div>
+      <div>
+        <h2>Инфлюенсеры и блогеры</h2>
+        <div class="tagline">Органический охват через лидеров мнений Праги. Дружим долго, не выжигаем.</div>
+      </div>
+      <span class="card-status live">Активный</span>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Цель</div>
+      <p>Стабильный приток репостов в сторис от лояльных блогеров. Добавление новых лиц через согласование.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Частота</div>
+      <p>Раз в месяц напоминаем действующим друзьям, что пора заехать помыться. Если есть актуальный инфоповод — просим осветить конкретную тему в сторис после мойки.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Действующие друзья</div>
+      <div class="btn-row">
+        <a class="btn" href="https://www.instagram.com/alisher_nurakhmetov/" target="_blank" rel="noopener">@alisher_nurakhmetov</a>
+        <a class="btn" href="https://www.instagram.com/shkoda.tanya/" target="_blank" rel="noopener">@shkoda.tanya</a>
+        <a class="btn" href="https://www.instagram.com/dianawalrus/" target="_blank" rel="noopener">@dianawalrus</a>
+        <a class="btn" href="https://www.instagram.com/iliakulik20/" target="_blank" rel="noopener">@iliakulik20</a>
+        <a class="btn" href="https://www.instagram.com/jiri_kalla/" target="_blank" rel="noopener">@jiri_kalla</a>
+        <a class="btn" href="https://www.instagram.com/pufflick/" target="_blank" rel="noopener">@pufflick</a>
+        <a class="btn" href="https://www.instagram.com/oli.official1/" target="_blank" rel="noopener">@oli.official1</a>
+        <a class="btn" href="https://www.instagram.com/praguecontacts/" target="_blank" rel="noopener">@praguecontacts</a>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">С кем стартуем (был контакт — нужно довести до съёмки)</div>
+      <div class="btn-row">
+        <a class="btn ghost" href="https://www.instagram.com/tigran_hovakimyan/" target="_blank" rel="noopener">@tigran_hovakimyan</a>
+        <a class="btn ghost" href="https://www.instagram.com/noeliaex/" target="_blank" rel="noopener">@noeliaex</a>
+        <a class="btn ghost" href="https://www.instagram.com/freescoot/" target="_blank" rel="noopener">@freescoot</a>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Новые блогеры</div>
+      <ul>
+        <li>Feel free искать новых интересных ребят — но <b>обязательно согласовываем</b> кандидатуру перед контактом.</li>
+        <li>Если нужна помощь с поиском или подходом — пиши.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Чеклист — Блогеры</div>
+      <div class="checklist" data-section="influencers"></div>
+    </div>
+  </article>
+</section>
+
+<!-- ============== CLIENTS / UGC ============== -->
+<section class="section" id="clients">
+  <article class="card">
+    <div class="card-head">
+      <div class="icon-badge b-teal">💬</div>
+      <div>
+        <h2>Клиенты и UGC</h2>
+        <div class="tagline">Коммуникация в DM и работа с пользовательским контентом.</div>
+      </div>
+      <span class="card-status live">Активный</span>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Цель</div>
+      <p>Быстро и по-человечески отвечать на вопросы. Собирать и репостить качественные UGC-сторис от клиентов.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Сценарии ответа в DM</div>
+      <div class="grid-2">
+        <div class="mini-card">
+          <div class="k">Простой вопрос</div>
+          <div class="v">Отвечаем сами или отправляем <b>ссылку на резервации</b>: «Выберите удобный слот, всё видно онлайн».</div>
+        </div>
+        <div class="mini-card">
+          <div class="k">Жалоба / сложный кейс</div>
+          <div class="v">Передаём контакт <b>Александра</b>: +420 770 630 757 (WhatsApp / Telegram). Не пытаемся разрулить сами.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">UGC — что репостим</div>
+      <ul>
+        <li>Сторис клиентов с тегом или геолокацией мойки.</li>
+        <li>Качественные кадры авто после мойки. Перед репостом — проверяем, что укладывается в наш стиль.</li>
+        <li>Репост оформляем по правилу 90% (см. секцию Instagram).</li>
+        <li>Спорные UGC (плохое качество, неудачный ракурс, чужой бренд в кадре) — не публикуем.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Ссылки</div>
+      <div class="btn-row">
+        <a class="btn accent" href="https://n1220611.alteg.io/company/983520/personal/select-services?o=m-1" target="_blank" rel="noopener">📅 Резервации</a>
+        <a class="btn" href="https://wa.me/420770630757" target="_blank" rel="noopener">💬 WhatsApp Александру</a>
+        <a class="btn" href="tel:+420770630757">📞 Звонок</a>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Чеклист — Клиенты / UGC</div>
+      <div class="checklist" data-section="clients"></div>
+    </div>
+  </article>
+</section>
+
+<!-- ============== CONTENT PRODUCTION ============== -->
+<section class="section" id="content">
+  <article class="card">
+    <div class="card-head">
+      <div class="icon-badge b-amber">🎬</div>
+      <div>
+        <h2>Контент-продакшен и ресурсы</h2>
+        <div class="tagline">Все нужные ассеты и инструменты в одном месте.</div>
+      </div>
+      <span class="card-status live">База</span>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Цель</div>
+      <p>Чтобы любой ассет, который нужен для публикации, находился за один клик. Папки и доступы — всегда актуальны.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Основные ресурсы</div>
+      <div class="btn-row">
+        <a class="btn primary" href="https://drive.google.com/file/d/1Oh_C7136GKCXmGRHc9izk0-ozE96Fp-Z/view?usp=share_link" target="_blank" rel="noopener">📘 Бренд-бук</a>
+        <a class="btn primary" href="https://drive.google.com/drive/folders/1i3Z1yL6B6zCQb0znFvZGio6U18KYDu_Q?usp=sharing" target="_blank" rel="noopener">🎞️ Папка с видео и фото</a>
+        <a class="btn accent" href="https://n1220611.alteg.io/company/983520/personal/select-services?o=m-1" target="_blank" rel="noopener">📅 Резервации</a>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">⚠️ Важно</div>
+      <p>Резервационная система <b>скоро мигрирует на сайт</b> — ссылка изменится. Когда переедет, обновляем все каналы (Instagram bio, шаблоны DM-ответов, шаблоны сторис).</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Что входит в продакшен</div>
+      <div class="grid-2">
+        <div class="mini-card">
+          <div class="k">Видео-съёмка</div>
+          <div class="v">Реалии мойки, до/после, процессные кадры, лица команды.</div>
+        </div>
+        <div class="mini-card">
+          <div class="k">Карусели</div>
+          <div class="v">Информационные посты в стилистике бренд-бука. Источник — раздел спецакций сайта.</div>
+        </div>
+        <div class="mini-card">
+          <div class="k">Тексты</div>
+          <div class="v">Подписи, сторис-копи, скрипты — ChatGPT/Claude как черновик, но финальный голос наш.</div>
+        </div>
+        <div class="mini-card">
+          <div class="k">Архив</div>
+          <div class="v">Всё снятое сразу складываем в Drive в правильную подпапку. Не теряем.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Чеклист — Контент-продакшен</div>
+      <div class="checklist" data-section="content"></div>
+    </div>
+  </article>
+</section>
+
+<!-- ============== BLOG / SEO ============== -->
+<section class="section" id="blog">
+  <article class="card">
+    <div class="card-head">
+      <div class="icon-badge b-blue">📝</div>
+      <div>
+        <h2>Blog / SEO</h2>
+        <div class="tagline">Канал в проработке. Здесь — направление и стартовый план запуска.</div>
+      </div>
+      <span class="card-status scaffold">В проработке</span>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Цель (направление)</div>
+      <p>Привести органический трафик из Google по локальным запросам Праги: «automyčka Praha 8», «mytí auta Karlín», «keramická ochrana Praha», «detailing Praha». Закрыть блок-вопросы клиента до записи.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Стартовые форматы статей</div>
+      <ul>
+        <li>Что такое керамика и кому она нужна. Развенчание мифов.</li>
+        <li>Полировка vs. керамика — что выбрать и когда.</li>
+        <li>Гайд по уходу за машиной зимой/летом в Праге.</li>
+        <li>Как часто мыть авто и что бывает, если этого не делать.</li>
+        <li>Подробные описания услуг с ценой и тем, что входит.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Правила (когда запустим)</div>
+      <ul>
+        <li>Приоритет — локальный SEO. Везде Karlín / Praha 8 / Praha.</li>
+        <li>Тон — как в Instagram: дружелюбно, без воды.</li>
+        <li>Каждая статья — внутренние ссылки на резервацию и связанные услуги.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Чеклист — запуск блога</div>
+      <div class="checklist" data-section="blog"></div>
+    </div>
+  </article>
+</section>
+
+<!-- ============== REPORTING ============== -->
+<section class="section" id="reporting">
+  <article class="card">
+    <div class="card-head">
+      <div class="icon-badge b-green">📊</div>
+      <div>
+        <h2>Отчёты и аналитика</h2>
+        <div class="tagline">Скаффолд: что замеряем и что попадает в ежемесячный отчёт.</div>
+      </div>
+      <span class="card-status scaffold">Скаффолд</span>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Цель</div>
+      <p>Раз в месяц на одной странице — что сработало, что нет, куда двигаемся. Без эзотерики, факты и решения.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Что замеряем (предложение к согласованию)</div>
+      <div class="grid-2">
+        <div class="mini-card">
+          <div class="k">Instagram</div>
+          <div class="v">Охваты Reels, рост подписчиков, топ-3 / худшие 3 видео, соотношение триал → лента.</div>
+        </div>
+        <div class="mini-card">
+          <div class="k">TikTok (тест)</div>
+          <div class="v">Просмотры, удержание, переходы в профиль, подписки.</div>
+        </div>
+        <div class="mini-card">
+          <div class="k">Threads</div>
+          <div class="v">Лайки и охват у удачных постов, реакция на комменты в трендах.</div>
+        </div>
+        <div class="mini-card">
+          <div class="k">Google</div>
+          <div class="v">Новые отзывы, средний рейтинг, скорость ответа.</div>
+        </div>
+        <div class="mini-card">
+          <div class="k">Блогеры</div>
+          <div class="v">Кто из друзей вышел в этом месяце, какие сторис, оценочный охват.</div>
+        </div>
+        <div class="mini-card">
+          <div class="k">Бизнес</div>
+          <div class="v">Если будет связка — резервации с UTM / промокода weekend20.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Формат отчёта</div>
+      <p>Один документ / слайд раз в месяц. Цифры + 3 наблюдения + 3 действия на следующий месяц.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Чеклист — отчётность</div>
+      <div class="checklist" data-section="reporting"></div>
+    </div>
+  </article>
+</section>
+
+<footer class="footer wrap">
+  <div>Automyčka Karlín · внутренний SMM-плейбук. Прогресс по чеклистам сохраняется в этом браузере.</div>
+  <button class="reset-btn" id="reset-all" type="button">Сбросить все чеклисты</button>
+</footer>
+
+</main>
+
+<!-- ============== ICONS ============== -->
+<svg style="display:none">
+  <symbol id="i-edit" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 20h9M16.5 3.5a2.121 2.121 0 113 3L7 19l-4 1 1-4 12.5-12.5z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z"/></symbol>
+</svg>
+
+<script>
+(function(){
+  'use strict';
+
+  const STORAGE_KEY = 'automycka_smm_v1';
+
+  const DEFAULTS = {
+    general: [
+      'Сверила публикацию с бренд-буком',
+      'Тон сообщения — дружелюбный, без воды',
+      'Сложные кейсы передала Александру (+420 770 630 757)',
+      'В пт/сб напомнила про промокод weekend20',
+      'Идеи и референсы недели — собраны и согласованы'
+    ],
+    instagram: [
+      'Опубликовала Reels в триал-режиме',
+      'Через 32 часа проверила — если 5 000+ просмотров, перевела в основную ленту',
+      'Поставила минимум 1 единицу контента за последние 2 дня',
+      'Опубликовала пост в окне 15:00–18:00',
+      'Очистила основную сетку — слабые видео скрыла, оставила в Reels',
+      'Выложила сторис (минимум раз в 2 дня)',
+      'В сторис — напоминание о weekend20 на этих выходных',
+      'Репост сторис блогера/клиента оформила в формате 90% + фон-текстура',
+      'Отработала входящие DM (простые — сама, сложные — Александру)',
+      'Запланировала следующую информационную карусель'
+    ],
+    tiktok: [
+      'Адаптировала Reels под вертикаль TikTok',
+      'Опубликовала минимум раз в 2 дня',
+      'Сняла метрики: просмотры, удержание, переходы в профиль',
+      'Зафиксировала наблюдения для итога тест-месяца',
+      'Подготовила список идей под TikTok-нативные форматы (на после теста)'
+    ],
+    threads: [
+      'Опубликовала свой тредс в неформальной стилистике',
+      'Спросила у Александра свежие истории с мойки',
+      'Прокомментировала минимум 1 трендовый тредс по делу',
+      'Проверила, что комменты в бренд-голосе и не задевают конкретных людей'
+    ],
+    google: [
+      'Ответила на новые отзывы (в течение 24 часов)',
+      'Сверила график работы с управляющим — внесла изменения, если были',
+      'Проверила, что фото в карточке актуальные и в стиле'
+    ],
+    influencers: [
+      'Прошлась по списку друзей-блогеров — кто давно не был, написала',
+      'Согласовала тему сторис с блогером после мойки (если был инфоповод)',
+      'Довела до съёмки кого-то из стартового списка (Tigran / Noelia / Freescoot)',
+      'Предложила нового блогера на согласование',
+      'Сохранила ссылки на вышедшие сторис в архив'
+    ],
+    clients: [
+      'Ответила в DM в течение рабочего дня',
+      'Простые вопросы закрыла ссылкой на резервации',
+      'Жалобы и сложные кейсы передала Александру',
+      'Отметила хорошие UGC-сторис от клиентов',
+      'Репостнула UGC по правилу 90% + фон'
+    ],
+    content: [
+      'Все свежие материалы выложены в Drive в нужную подпапку',
+      'Бренд-бук под рукой — проверила перед публикацией',
+      'Подготовила черновики подписей в ChatGPT/Claude',
+      'Ссылка на резервации актуальная (после миграции — обновить везде)',
+      'Запланировала следующую съёмку / контент-день'
+    ],
+    blog: [
+      'Согласовала список тем первых 5 статей',
+      'Собрала ключевые запросы по локальному SEO Praha / Karlín',
+      'Определила формат и шаблон статьи',
+      'Подготовила первый черновик статьи',
+      'Настроила метрики и аналитику'
+    ],
+    reporting: [
+      'Собрала цифры по Instagram за месяц',
+      'Собрала цифры по TikTok (тест-период)',
+      'Зафиксировала результат блогерских выходов',
+      'Свела отчёт: цифры + 3 наблюдения + 3 действия',
+      'Отправила отчёт на согласование'
+    ]
+  };
+
+  function uid() {
+    return 'i_' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return buildInitial();
+      const parsed = JSON.parse(raw);
+      // ensure every default section exists
+      const merged = {};
+      for (const key in DEFAULTS) {
+        if (Array.isArray(parsed[key])) {
+          merged[key] = parsed[key].map(it => ({
+            id: it.id || uid(),
+            text: String(it.text || ''),
+            done: !!it.done
+          }));
+        } else {
+          merged[key] = DEFAULTS[key].map(t => ({ id: uid(), text: t, done: false }));
+        }
+      }
+      return merged;
+    } catch (e) {
+      return buildInitial();
+    }
+  }
+
+  function buildInitial() {
+    const out = {};
+    for (const key in DEFAULTS) {
+      out[key] = DEFAULTS[key].map(t => ({ id: uid(), text: t, done: false }));
+    }
+    return out;
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      console.warn('localStorage save failed', e);
+    }
+  }
+
+  let state = loadState();
+
+  function renderChecklist(sectionKey) {
+    const root = document.querySelector('.checklist[data-section="' + sectionKey + '"]');
+    if (!root) return;
+    const items = state[sectionKey] || [];
+    const total = items.length;
+    const done = items.filter(i => i.done).length;
+
+    root.innerHTML = `
+      <div class="checklist-head">
+        <span class="label">📋 Чеклист</span>
+        <span class="progress">${done} из ${total} выполнено</span>
+      </div>
+      <ul class="checklist-list"></ul>
+      <div class="add-row">
+        <input type="text" placeholder="Добавить новый пункт…" data-add-input />
+        <button type="button" data-add-btn>+ Добавить</button>
+      </div>
+    `;
+
+    const list = root.querySelector('.checklist-list');
+    items.forEach(item => {
+      const li = document.createElement('li');
+      li.className = 'check-item' + (item.done ? ' done' : '');
+      li.dataset.id = item.id;
+      li.innerHTML = `
+        <input type="checkbox" ${item.done ? 'checked' : ''} aria-label="Отметить выполненным" />
+        <span class="text" tabindex="0" title="Клик — редактировать"></span>
+        <span class="item-actions">
+          <button class="icon-btn" type="button" data-edit aria-label="Редактировать">
+            <svg><use href="#i-edit"/></svg>
+          </button>
+          <button class="icon-btn danger" type="button" data-del aria-label="Удалить">
+            <svg><use href="#i-trash"/></svg>
+          </button>
+        </span>
+      `;
+      li.querySelector('.text').textContent = item.text;
+      list.appendChild(li);
+    });
+
+    bindChecklist(root, sectionKey);
+  }
+
+  function bindChecklist(root, sectionKey) {
+    // toggle done
+    root.querySelectorAll('.check-item input[type="checkbox"]').forEach(cb => {
+      cb.addEventListener('change', e => {
+        const id = e.target.closest('.check-item').dataset.id;
+        const it = state[sectionKey].find(x => x.id === id);
+        if (it) {
+          it.done = e.target.checked;
+          saveState();
+          renderChecklist(sectionKey);
+        }
+      });
+    });
+
+    // edit (button or click on text)
+    const startEdit = (li) => {
+      const id = li.dataset.id;
+      const it = state[sectionKey].find(x => x.id === id);
+      if (!it) return;
+      const textEl = li.querySelector('.text');
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'text-input';
+      input.value = it.text;
+      textEl.replaceWith(input);
+      input.focus();
+      input.select();
+      const finish = (commit) => {
+        const newVal = input.value.trim();
+        if (commit && newVal) {
+          it.text = newVal;
+        }
+        saveState();
+        renderChecklist(sectionKey);
+      };
+      input.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); finish(true); }
+        else if (e.key === 'Escape') { finish(false); }
+      });
+      input.addEventListener('blur', () => finish(true));
+    };
+
+    root.querySelectorAll('[data-edit]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        startEdit(e.currentTarget.closest('.check-item'));
+      });
+    });
+    root.querySelectorAll('.check-item .text').forEach(el => {
+      el.addEventListener('click', e => startEdit(e.currentTarget.closest('.check-item')));
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); startEdit(e.currentTarget.closest('.check-item')); }
+      });
+    });
+
+    // delete
+    root.querySelectorAll('[data-del]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const li = e.currentTarget.closest('.check-item');
+        const id = li.dataset.id;
+        if (!confirm('Удалить пункт?')) return;
+        state[sectionKey] = state[sectionKey].filter(x => x.id !== id);
+        saveState();
+        renderChecklist(sectionKey);
+      });
+    });
+
+    // add
+    const addInput = root.querySelector('[data-add-input]');
+    const addBtn = root.querySelector('[data-add-btn]');
+    const doAdd = () => {
+      const val = (addInput.value || '').trim();
+      if (!val) { addInput.focus(); return; }
+      state[sectionKey].push({ id: uid(), text: val, done: false });
+      saveState();
+      renderChecklist(sectionKey);
+    };
+    addBtn.addEventListener('click', doAdd);
+    addInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); doAdd(); }
+    });
+  }
+
+  // Render all
+  Object.keys(DEFAULTS).forEach(renderChecklist);
+
+  // Reset
+  document.getElementById('reset-all').addEventListener('click', () => {
+    if (!confirm('Сбросить все чеклисты к исходному состоянию? Действие нельзя отменить.')) return;
+    state = buildInitial();
+    saveState();
+    Object.keys(DEFAULTS).forEach(renderChecklist);
+  });
+
+  // Active nav state on scroll
+  const sectionEls = Array.from(document.querySelectorAll('main .section'));
+  const pillByHash = {};
+  document.querySelectorAll('.nav-pills .pill').forEach(p => {
+    pillByHash[p.getAttribute('href')] = p;
+  });
+  const setActive = () => {
+    const y = window.scrollY + 140;
+    let active = sectionEls[0];
+    for (const s of sectionEls) {
+      if (s.offsetTop <= y) active = s;
+    }
+    Object.values(pillByHash).forEach(p => {
+      p.style.background = '';
+      p.style.color = '';
+      p.style.borderColor = '';
+    });
+    if (active) {
+      const pill = pillByHash['#' + active.id];
+      if (pill) {
+        pill.style.background = 'var(--ink)';
+        pill.style.color = 'var(--accent)';
+        pill.style.borderColor = 'var(--ink)';
+      }
+    }
+  };
+  window.addEventListener('scroll', setActive, { passive: true });
+  setActive();
+
+})();
+</script>
+</body>
+</html>
